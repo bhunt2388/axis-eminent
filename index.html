@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Axis × Eminent — Strategic Deal Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --axis-navy: #0B4CB8;
+    --axis-blue: #1E7FE8;
+    --axis-cyan: #4FB3FF;
+    --eminent-gold: #C9A961;
+    --eminent-gold-bright: #E8C77B;
+    --eminent-deep: #1A3A2E;
+    --bg-darker: #08090C;
+    --bg-dark: #0E1117;
+    --bg-card: #141821;
+    --bg-card-elev: #1A1F2B;
+    --border: #252A36;
+    --border-bright: #353B4A;
+    --text-primary: #F5F2EA;
+    --text-secondary: #A8AEBC;
+    --text-tertiary: #6B7283;
+    --success: #4ADE80;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--bg-darker);
+    color: var(--text-primary);
+    line-height: 1.55;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(11, 76, 184, 0.12), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 30%, rgba(201, 169, 97, 0.07), transparent 60%);
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 32px;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 80px 0 64px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, var(--axis-cyan), var(--eminent-gold));
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 24px;
+  }
+  .eyebrow .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--success);
+    margin-right: 10px;
+    box-shadow: 0 0 12px var(--success);
+    vertical-align: middle;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin-bottom: 28px;
+  }
+  h1 .axis { color: var(--axis-cyan); font-style: italic; font-weight: 300; }
+  h1 .eminent { color: var(--eminent-gold-bright); font-style: italic; font-weight: 300; }
+  h1 .x { color: var(--text-tertiary); font-weight: 200; margin: 0 8px; }
+
+  .lede {
+    font-size: 19px;
+    color: var(--text-secondary);
+    max-width: 720px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .lede strong { color: var(--text-primary); font-weight: 600; }
+
+  .thesis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    margin-top: 56px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .thesis-cell {
+    background: var(--bg-darker);
+    padding: 24px 28px;
+  }
+  .thesis-cell .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 12px;
+  }
+  .thesis-cell .value {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+  .thesis-cell .value.gold { color: var(--eminent-gold-bright); }
+  .thesis-cell .value.cyan { color: var(--axis-cyan); }
+  .thesis-cell .sub {
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 96px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-of-type { border-bottom: none; }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--text-tertiary);
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    max-width: 800px;
+  }
+  h2 em { font-style: italic; font-weight: 300; color: var(--text-secondary); }
+  .section-lede {
+    font-size: 17px;
+    color: var(--text-secondary);
+    max-width: 720px;
+    margin-bottom: 56px;
+    font-weight: 300;
+  }
+
+  /* ARCHITECTURE DIAGRAM */
+  .arch-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 48px;
+    overflow-x: auto;
+  }
+  .arch-svg { width: 100%; min-width: 760px; height: auto; }
+
+  /* VALUE EXCHANGE */
+  .exchange {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 32px;
+    align-items: stretch;
+  }
+  .side {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 36px 32px;
+    position: relative;
+  }
+  .side.axis { border-top: 2px solid var(--axis-cyan); }
+  .side.eminent { border-top: 2px solid var(--eminent-gold); }
+  .side h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .side.axis h3 { color: var(--axis-cyan); }
+  .side.eminent h3 { color: var(--eminent-gold-bright); }
+  .side .role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 24px;
+  }
+  .contribution-block { margin-bottom: 28px; }
+  .contribution-block:last-child { margin-bottom: 0; }
+  .contribution-block .ctitle {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 12px;
+  }
+  .contribution-block ul { list-style: none; }
+  .contribution-block li {
+    font-size: 14px;
+    color: var(--text-secondary);
+    padding: 6px 0 6px 18px;
+    position: relative;
+  }
+  .contribution-block li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 14px;
+    width: 8px; height: 1px;
+    background: var(--text-tertiary);
+  }
+  .exchange-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-tertiary);
+  }
+  .exchange-arrow svg { width: 36px; height: 36px; }
+
+  /* ECONOMICS */
+  .econ-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .econ-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 28px 32px;
+    border-radius: 4px;
+  }
+  .econ-card .e-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 12px;
+  }
+  .econ-card .e-value {
+    font-family: 'Fraunces', serif;
+    font-size: 40px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .econ-card .e-value .currency { color: var(--text-tertiary); font-weight: 300; font-size: 28px; }
+  .econ-card .e-detail { font-size: 13px; color: var(--text-secondary); }
+  .econ-card .e-detail.warn { color: var(--warning); }
+  .econ-card .e-detail.good { color: var(--success); }
+
+  /* WATERFALL */
+  .waterfall {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 36px;
+    border-radius: 4px;
+  }
+  .waterfall-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+  .wf-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 120px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 20px;
+  }
+  .wf-row:last-child { border-bottom: none; padding-top: 24px; margin-top: 8px; border-top: 1px solid var(--border-bright); }
+  .wf-label { font-size: 14px; color: var(--text-secondary); }
+  .wf-row:last-child .wf-label { color: var(--text-primary); font-weight: 600; }
+  .wf-bar-wrap { height: 6px; background: var(--bg-dark); border-radius: 3px; overflow: hidden; }
+  .wf-bar { height: 100%; border-radius: 3px; }
+  .wf-bar.full { background: linear-gradient(90deg, var(--axis-blue), var(--axis-cyan)); }
+  .wf-bar.cost { background: var(--danger); opacity: 0.7; }
+  .wf-bar.net { background: linear-gradient(90deg, var(--eminent-gold), var(--eminent-gold-bright)); }
+  .wf-val { font-family: 'JetBrains Mono', monospace; font-size: 14px; text-align: right; color: var(--text-primary); }
+  .wf-val.muted { color: var(--text-tertiary); }
+  .wf-val.gold { color: var(--eminent-gold-bright); font-weight: 600; }
+
+  /* DEAL STRUCTURES */
+  .deals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .deal-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 32px 28px;
+    border-radius: 4px;
+    position: relative;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .deal-card.recommended {
+    border-color: var(--eminent-gold);
+    background: linear-gradient(180deg, rgba(201, 169, 97, 0.04), var(--bg-card) 40%);
+  }
+  .deal-card .rec-badge {
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--eminent-gold);
+    color: var(--bg-darker);
+    padding: 4px 10px;
+    border-radius: 2px;
+    font-weight: 600;
+  }
+  .deal-card .d-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--text-tertiary);
+    margin-bottom: 12px;
+  }
+  .deal-card h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+  .deal-card .d-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  .deal-card .d-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .deal-card .d-meta div .ml {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--text-tertiary);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .deal-card .d-meta div .mv { font-size: 13px; color: var(--text-primary); font-weight: 500; }
+
+  /* CRITICAL ISSUES */
+  .issues-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .issue {
+    background: var(--bg-card);
+    border-left: 2px solid var(--warning);
+    padding: 24px 28px;
+    border-radius: 0 4px 4px 0;
+  }
+  .issue.critical { border-left-color: var(--danger); }
+  .issue.opportunity { border-left-color: var(--success); }
+  .issue .i-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--warning);
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+  .issue.critical .i-tag { color: var(--danger); }
+  .issue.opportunity .i-tag { color: var(--success); }
+  .issue h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .issue p {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .issue .ask {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-bright);
+    font-size: 12px;
+    color: var(--text-tertiary);
+  }
+  .issue .ask strong { color: var(--text-primary); font-weight: 600; }
+
+  /* ROADMAP */
+  .roadmap { position: relative; padding-left: 40px; }
+  .roadmap::before {
+    content: '';
+    position: absolute;
+    left: 14px; top: 12px; bottom: 12px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--axis-cyan), var(--eminent-gold));
+  }
+  .phase {
+    position: relative;
+    padding: 16px 0 32px;
+  }
+  .phase::before {
+    content: '';
+    position: absolute;
+    left: -33px; top: 24px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--bg-darker);
+    border: 2px solid var(--axis-cyan);
+  }
+  .phase:nth-child(3)::before { border-color: var(--axis-blue); }
+  .phase:nth-child(4)::before { border-color: var(--eminent-gold); }
+  .phase:nth-child(5)::before { border-color: var(--eminent-gold-bright); }
+  .phase .p-time {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--text-tertiary);
+    margin-bottom: 8px;
+  }
+  .phase h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+  .phase ul { list-style: none; }
+  .phase li {
+    font-size: 14px;
+    color: var(--text-secondary);
+    padding: 4px 0 4px 16px;
+    position: relative;
+  }
+  .phase li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--text-tertiary);
+  }
+
+  /* TERM SHEET */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .term {
+    background: var(--bg-card);
+    padding: 24px 28px;
+  }
+  .term .t-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 10px;
+  }
+  .term .t-value {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .term .t-note { font-size: 12px; color: var(--text-tertiary); line-height: 1.5; }
+
+  /* FOOTER */
+  footer {
+    padding: 64px 0 96px;
+    text-align: center;
+    color: var(--text-tertiary);
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.15em;
+  }
+  footer .divider {
+    width: 40px; height: 1px;
+    background: linear-gradient(90deg, var(--axis-cyan), var(--eminent-gold));
+    margin: 0 auto 24px;
+  }
+
+  @media (max-width: 768px) {
+    .container { padding: 32px 20px; }
+    section { padding: 64px 0; }
+    .exchange { grid-template-columns: 1fr; }
+    .exchange-arrow { transform: rotate(90deg); padding: 0; }
+    .wf-row { grid-template-columns: 140px 1fr 90px; gap: 12px; font-size: 12px; }
+    .arch-wrap { padding: 24px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="eyebrow"><span class="dot"></span>Strategic Deal Map · Confidential · v1.0</div>
+  <h1><span class="axis">Axis Chems</span><span class="x">×</span><span class="eminent">Eminent Longevity</span><br>The Vertical Integration Play</h1>
+  <p class="lede">
+    On the surface this is a co-branding partnership. <strong>Underneath, it's regulatory transformation.</strong>
+    Axis converts research-channel exposure into prescribed-therapeutic revenue. Eminent gets a national patient-acquisition engine welded onto its clinical infrastructure. Both sides build defensible enterprise value that neither can build alone.
+  </p>
+
+  <div class="thesis-grid">
+    <div class="thesis-cell">
+      <div class="label">The Trade</div>
+      <div class="value cyan">Reach</div>
+      <div class="sub">Axis brings demand</div>
+    </div>
+    <div class="thesis-cell">
+      <div class="label">For</div>
+      <div class="value gold">Legitimacy</div>
+      <div class="sub">Eminent brings rails</div>
+    </div>
+    <div class="thesis-cell">
+      <div class="label">Output</div>
+      <div class="value">NewCo</div>
+      <div class="sub">Compounded therapeutics</div>
+    </div>
+    <div class="thesis-cell">
+      <div class="label">Target</div>
+      <div class="value">$50M ARR</div>
+      <div class="sub">24-month run-rate</div>
+    </div>
+  </div>
+</header>
+
+<!-- ARCHITECTURE -->
+<section>
+  <div class="section-num">01 / ARCHITECTURE</div>
+  <h2>How the system <em>actually moves money and patients.</em></h2>
+  <p class="section-lede">Patient enters through Axis demand-generation. Eminent's clinical infrastructure converts them into a prescribed-patient relationship. A 503A/503B pharmacy partner dispenses. Both sides share NewCo equity and revenue.</p>
+
+  <div class="arch-wrap">
+    <svg class="arch-svg" viewBox="0 0 1080 540" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="axisGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0B4CB8" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#4FB3FF" stop-opacity="0.08"/>
+        </linearGradient>
+        <linearGradient id="eminentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#C9A961" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#C9A961" stop-opacity="0.06"/>
+        </linearGradient>
+        <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#4FB3FF"/>
+        </marker>
+        <marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#C9A961"/>
+        </marker>
+        <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#4ADE80"/>
+        </marker>
+      </defs>
+
+      <!-- AXIS COLUMN BG -->
+      <rect x="20" y="40" width="280" height="460" fill="url(#axisGrad)" rx="6"/>
+      <text x="160" y="68" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="3" fill="#4FB3FF">AXIS CHEMS</text>
+      <text x="160" y="86" text-anchor="middle" font-family="Fraunces" font-size="13" fill="#A8AEBC">Demand &amp; Fulfillment</text>
+
+      <!-- EMINENT COLUMN BG -->
+      <rect x="780" y="40" width="280" height="460" fill="url(#eminentGrad)" rx="6"/>
+      <text x="920" y="68" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="3" fill="#C9A961">EMINENT LONGEVITY</text>
+      <text x="920" y="86" text-anchor="middle" font-family="Fraunces" font-size="13" fill="#A8AEBC">Clinical &amp; Compliance</text>
+
+      <!-- NEWCO MIDDLE -->
+      <rect x="380" y="200" width="320" height="140" fill="#1A1F2B" stroke="#C9A961" stroke-width="1" rx="4"/>
+      <text x="540" y="232" text-anchor="middle" font-family="JetBrains Mono" font-size="10" letter-spacing="3" fill="#A8AEBC">JOINT VEHICLE</text>
+      <text x="540" y="262" text-anchor="middle" font-family="Fraunces" font-size="22" fill="#F5F2EA" font-style="italic">NewCo</text>
+      <text x="540" y="285" text-anchor="middle" font-family="Manrope" font-size="11" fill="#A8AEBC">Owns the patient · IP · brand</text>
+      <text x="540" y="304" text-anchor="middle" font-family="Manrope" font-size="11" fill="#A8AEBC">50/50 equity · pari-passu cash distributions</text>
+      <text x="540" y="323" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#C9A961" letter-spacing="1">PROFIT WATERFALL → BOTH PARENTS</text>
+
+      <!-- AXIS NODES -->
+      <g>
+        <rect x="50" y="115" width="220" height="44" fill="#141821" stroke="#252A36" rx="3"/>
+        <text x="160" y="140" text-anchor="middle" font-family="Manrope" font-size="13" fill="#F5F2EA" font-weight="600">Paid Acquisition</text>
+        <text x="160" y="154" text-anchor="middle" font-family="Manrope" font-size="10" fill="#6B7283">Meta · Google · Influencer</text>
+
+        <rect x="50" y="170" width="220" height="44" fill="#141821" stroke="#252A36" rx="3"/>
+        <text x="160" y="195" text-anchor="middle" font-family="Manrope" font-size="13" fill="#F5F2EA" font-weight="600">Brand &amp; Funnel</text>
+        <text x="160" y="209" text-anchor="middle" font-family="Manrope" font-size="10" fill="#6B7283">Landing pages · CRM · retention</text>
+
+        <rect x="50" y="370" width="220" height="44" fill="#141821" stroke="#252A36" rx="3"/>
+        <text x="160" y="395" text-anchor="middle" font-family="Manrope" font-size="13" fill="#F5F2EA" font-weight="600">Co-Branded Fulfillment</text>
+        <text x="160" y="409" text-anchor="middle" font-family="Manrope" font-size="10" fill="#6B7283">Packaging · logistics · inserts</text>
+
+        <rect x="50" y="425" width="220" height="44" fill="#141821" stroke="#252A36" rx="3"/>
+        <text x="160" y="450" text-anchor="middle" font-family="Manrope" font-size="13" fill="#F5F2EA" font-weight="600">Inventory / API Sourcing</text>
+        <text x="160" y="464" text-anchor="middle" font-family="Manrope" font-size="10" fill="#6B7283">Wholesale supply to pharmacy</text>
+      </g>
+
+      <!-- EMINENT NODES -->
+      <g>
+        <rect x="810" y="115" width="220" height="44" fill="#141821" stroke="#252A36" rx="3"/>
+        <text x="920" y="140" text-anchor="middle" font-family="Manrope" font-size="13" fill="#F5F2EA" font-weight="600">Patient Intake</text>
+        <text x="920" y="154" text-anchor="middle" font-family="Manrope" font-size="10" fill="#6B7283">Async telehealth · EMR · labs</text>
+
+        <rect x="810" y="170" width="220" height="44" fill="#141821" stroke="#252A36" rx="3"/>
+        <text x="920" y="195" text-anchor="middle" font-family="Manrope" font-size="13" fill="#F5F2EA" font-weight="600">Licensed Prescribers</text>
+        <text x="920" y="209" text-anchor="middle" font-family="Manrope" font-size="10" fill="#6B7283">Multi-state · DEA · oversight</text>
+
+        <rect x="810" y="370" width="220" height="44" fill="#141821" stroke="#252A36" rx="3"/>
+        <text x="920" y="395" text-anchor="middle" font-family="Manrope" font-size="13" fill="#F5F2EA" font-weight="600">503A / 503B Pharmacy</text>
+        <text x="920" y="409" text-anchor="middle" font-family="Manrope" font-size="10" fill="#6B7283">Compounds &amp; dispenses Rx</text>
+
+        <rect x="810" y="425" width="220" height="44" fill="#141821" stroke="#252A36" rx="3"/>
+        <text x="920" y="450" text-anchor="middle" font-family="Manrope" font-size="13" fill="#F5F2EA" font-weight="600">RCM &amp; Compliance</text>
+        <text x="920" y="464" text-anchor="middle" font-family="Manrope" font-size="10" fill="#6B7283">Billing · charting · HIPAA</text>
+      </g>
+
+      <!-- FLOWS -->
+      <!-- Axis demand → NewCo -->
+      <path d="M 270 140 Q 340 140 380 230" stroke="#4FB3FF" stroke-width="1.5" fill="none" marker-end="url(#arrowCyan)" stroke-dasharray="0"/>
+      <text x="335" y="170" font-family="JetBrains Mono" font-size="9" fill="#4FB3FF" letter-spacing="1">PATIENT LEADS</text>
+
+      <!-- NewCo → Eminent intake -->
+      <path d="M 700 230 Q 760 165 810 137" stroke="#C9A961" stroke-width="1.5" fill="none" marker-end="url(#arrowGold)"/>
+      <text x="745" y="170" font-family="JetBrains Mono" font-size="9" fill="#C9A961" letter-spacing="1">ROUTING</text>
+
+      <!-- Eminent prescribes → fulfillment -->
+      <path d="M 920 215 L 920 365" stroke="#C9A961" stroke-width="1.5" fill="none" marker-end="url(#arrowGold)"/>
+      <text x="935" y="295" font-family="JetBrains Mono" font-size="9" fill="#C9A961" letter-spacing="1">Rx</text>
+
+      <!-- Axis API supply → pharmacy -->
+      <path d="M 270 447 Q 540 470 810 447" stroke="#4FB3FF" stroke-width="1.5" fill="none" marker-end="url(#arrowCyan)" stroke-dasharray="3,3"/>
+      <text x="430" y="492" font-family="JetBrains Mono" font-size="9" fill="#4FB3FF" letter-spacing="1">WHOLESALE API SUPPLY</text>
+
+      <!-- Pharmacy → Axis fulfillment for ship -->
+      <path d="M 810 392 Q 540 360 270 392" stroke="#C9A961" stroke-width="1.5" fill="none" marker-end="url(#arrowGold)" stroke-dasharray="3,3"/>
+      <text x="430" y="350" font-family="JetBrains Mono" font-size="9" fill="#C9A961" letter-spacing="1">COMPOUNDED PRODUCT</text>
+
+      <!-- Both → NewCo equity -->
+      <path d="M 160 90 Q 160 250 380 270" stroke="#4ADE80" stroke-width="1" stroke-dasharray="2,3" fill="none" marker-end="url(#arrowGreen)" opacity="0.6"/>
+      <path d="M 920 90 Q 920 250 700 270" stroke="#4ADE80" stroke-width="1" stroke-dasharray="2,3" fill="none" marker-end="url(#arrowGreen)" opacity="0.6"/>
+
+      <!-- Distribution callouts -->
+      <text x="540" y="160" text-anchor="middle" font-family="Manrope" font-size="10" fill="#4ADE80">↓ 50% equity contribution ↓</text>
+
+      <!-- Bottom label -->
+      <text x="540" y="528" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#6B7283" letter-spacing="2">Dashed = product/inventory flow · Solid = patient flow · Green = equity</text>
+    </svg>
+  </div>
+</section>
+
+<!-- VALUE EXCHANGE -->
+<section>
+  <div class="section-num">02 / VALUE EXCHANGE</div>
+  <h2>What each side <em>contributes and captures.</em></h2>
+  <p class="section-lede">The partnership only works if each party brings something the other genuinely cannot replicate. Here's the audit.</p>
+
+  <div class="exchange">
+    <div class="side axis">
+      <h3>Axis Chems</h3>
+      <div class="role">The Demand &amp; Distribution Engine</div>
+
+      <div class="contribution-block">
+        <div class="ctitle">Contributes</div>
+        <ul>
+          <li>National marketing spend &amp; media buying</li>
+          <li>Patient acquisition funnels &amp; conversion infrastructure</li>
+          <li>Established brand equity in performance/longevity space</li>
+          <li>API sourcing, supply chain &amp; inventory financing</li>
+          <li>Fulfillment, packaging &amp; logistics</li>
+          <li>Existing protocol library (12+ SKUs)</li>
+        </ul>
+      </div>
+      <div class="contribution-block">
+        <div class="ctitle">Captures</div>
+        <ul>
+          <li>Regulatory legitimacy (research → prescribed pathway)</li>
+          <li>Stripe/Meta/Google approval as compliant telehealth</li>
+          <li>Recurring Rx revenue (10x research-channel LTV)</li>
+          <li>Enterprise valuation multiple (3-6x revenue vs. 1-2x)</li>
+          <li>Patient relationship as defensible moat</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exchange-arrow">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 12h18M3 12l6-6M3 12l6 6M21 12l-6-6M21 12l-6 6" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="side eminent">
+      <h3>Eminent Longevity</h3>
+      <div class="role">The Clinical &amp; Compliance Backbone</div>
+
+      <div class="contribution-block">
+        <div class="ctitle">Contributes</div>
+        <ul>
+          <li>Multi-state licensed prescriber network</li>
+          <li>Telehealth platform &amp; async clinical workflows</li>
+          <li>EMR, charting &amp; medical documentation</li>
+          <li>Revenue cycle management &amp; medical billing</li>
+          <li>HIPAA / Scottsdale clinical credibility</li>
+          <li>503A/503B pharmacy relationships</li>
+        </ul>
+      </div>
+      <div class="contribution-block">
+        <div class="ctitle">Captures</div>
+        <ul>
+          <li>Patient volume at 10-50x current organic flow</li>
+          <li>Marketing capital they don't have to deploy themselves</li>
+          <li>Brand association with national wellness identity</li>
+          <li>Equity in a vertically integrated entity (vs. fee-for-service ceiling)</li>
+          <li>Exit optionality at a clinical-platform valuation multiple</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ECONOMICS -->
+<section>
+  <div class="section-num">03 / ECONOMICS</div>
+  <h2>The unit math <em>that drives the 50%+ return.</em></h2>
+  <p class="section-lede">Directional model based on compounded GLP-1 telehealth benchmarks (Henry, Mochi, Eden, Hims). Conservative midpoints. Adjust as actuals come in.</p>
+
+  <div class="econ-grid">
+    <div class="econ-card">
+      <div class="e-label">Patient LTV · 12mo</div>
+      <div class="e-value"><span class="currency">$</span>3,600</div>
+      <div class="e-detail good">GLP-1 compounded · $300/mo avg · 12mo retention midpoint</div>
+    </div>
+    <div class="econ-card">
+      <div class="e-label">Blended CAC</div>
+      <div class="e-value"><span class="currency">$</span>320</div>
+      <div class="e-detail">Meta + Google + influencer · post-iOS14 telehealth benchmark</div>
+    </div>
+    <div class="econ-card">
+      <div class="e-label">Contribution Margin</div>
+      <div class="e-value">42<span class="currency">%</span></div>
+      <div class="e-detail good">After COGS, clinical, pharmacy, fulfillment, RCM</div>
+    </div>
+    <div class="econ-card">
+      <div class="e-label">LTV : CAC</div>
+      <div class="e-value">11.3<span class="currency">x</span></div>
+      <div class="e-detail good">Anything above 3x is healthy · 11x is exceptional</div>
+    </div>
+  </div>
+
+  <div class="waterfall">
+    <div class="waterfall-title">Per-Patient Cash Waterfall · 12-Month Cohort</div>
+    <div class="wf-row">
+      <div class="wf-label">Gross Revenue</div>
+      <div class="wf-bar-wrap"><div class="wf-bar full" style="width:100%"></div></div>
+      <div class="wf-val">$3,600</div>
+    </div>
+    <div class="wf-row">
+      <div class="wf-label">— Compounding pharmacy / API COGS</div>
+      <div class="wf-bar-wrap"><div class="wf-bar cost" style="width:28%"></div></div>
+      <div class="wf-val muted">($1,000)</div>
+    </div>
+    <div class="wf-row">
+      <div class="wf-label">— Clinical fees (Eminent)</div>
+      <div class="wf-bar-wrap"><div class="wf-bar cost" style="width:14%"></div></div>
+      <div class="wf-val muted">($500)</div>
+    </div>
+    <div class="wf-row">
+      <div class="wf-label">— Marketing &amp; CAC blended</div>
+      <div class="wf-bar-wrap"><div class="wf-bar cost" style="width:9%"></div></div>
+      <div class="wf-val muted">($320)</div>
+    </div>
+    <div class="wf-row">
+      <div class="wf-label">— Fulfillment, RCM, ops, payment fees</div>
+      <div class="wf-bar-wrap"><div class="wf-bar cost" style="width:7%"></div></div>
+      <div class="wf-val muted">($270)</div>
+    </div>
+    <div class="wf-row">
+      <div class="wf-label">Net Cash to NewCo</div>
+      <div class="wf-bar-wrap"><div class="wf-bar net" style="width:42%"></div></div>
+      <div class="wf-val gold">$1,510</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 32px; padding: 28px 32px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px;">
+    <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--text-tertiary); margin-bottom: 14px;">SCALE PROJECTION</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px;">
+      <div>
+        <div style="font-family: Fraunces; font-size: 24px; color: var(--text-primary); font-weight: 500;">2,500</div>
+        <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: 4px;">Patients Yr 1</div>
+        <div style="font-size: 13px; color: var(--axis-cyan);">$9M revenue · $3.8M to NewCo</div>
+      </div>
+      <div>
+        <div style="font-family: Fraunces; font-size: 24px; color: var(--text-primary); font-weight: 500;">8,000</div>
+        <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: 4px;">Patients Yr 2</div>
+        <div style="font-size: 13px; color: var(--axis-cyan);">$29M revenue · $12M to NewCo</div>
+      </div>
+      <div>
+        <div style="font-family: Fraunces; font-size: 24px; color: var(--text-primary); font-weight: 500;">14,000</div>
+        <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: 4px;">Patients Yr 3</div>
+        <div style="font-size: 13px; color: var(--eminent-gold-bright);">$50M revenue · $21M to NewCo</div>
+      </div>
+      <div>
+        <div style="font-family: Fraunces; font-size: 24px; color: var(--eminent-gold-bright); font-weight: 500;">$150M+</div>
+        <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: 4px;">NewCo Valuation</div>
+        <div style="font-size: 13px; color: var(--success);">3-4x ARR · 50% stake = $75M+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEAL STRUCTURE -->
+<section>
+  <div class="section-num">04 / DEAL STRUCTURE</div>
+  <h2>Three paths. <em>One is correct.</em></h2>
+  <p class="section-lede">Each side keeps existing operations alive. NewCo captures the clinical-prescribed revenue stream. Equity drives the asymmetric upside that fee-for-service structures cannot.</p>
+
+  <div class="deals-grid">
+    <div class="deal-card">
+      <div class="d-num">OPTION A</div>
+      <h4>Service Agreement</h4>
+      <p class="d-desc">Eminent provides clinical services per-patient or % of Rx revenue. No shared entity. Easy to start, easy to unwind.</p>
+      <div class="d-meta">
+        <div><div class="ml">Speed</div><div class="mv">Fast (30 days)</div></div>
+        <div><div class="ml">Upside</div><div class="mv">Capped</div></div>
+        <div><div class="ml">Capital</div><div class="mv">Low</div></div>
+        <div><div class="ml">Risk</div><div class="mv">Replication</div></div>
+      </div>
+    </div>
+
+    <div class="deal-card recommended">
+      <div class="rec-badge">Recommended</div>
+      <div class="d-num">OPTION B</div>
+      <h4>NewCo JV · 50/50 Equity</h4>
+      <p class="d-desc">Form a Delaware C-Corp jointly owned. Both sides license capabilities into NewCo. NewCo owns the patient, brand, and IP. Distributions pari-passu. Clean exit at clinical-platform multiples.</p>
+      <div class="d-meta">
+        <div><div class="ml">Speed</div><div class="mv">Mid (60-90d)</div></div>
+        <div><div class="ml">Upside</div><div class="mv">Asymmetric</div></div>
+        <div><div class="ml">Capital</div><div class="mv">Moderate</div></div>
+        <div><div class="ml">Risk</div><div class="mv">Governance</div></div>
+      </div>
+    </div>
+
+    <div class="deal-card">
+      <div class="d-num">OPTION C</div>
+      <h4>Acquisition</h4>
+      <p class="d-desc">Axis acquires Eminent (or its clinical license structure). Full control, full margin capture. Highest capital requirement, longest timeline, regulatory complexity.</p>
+      <div class="d-meta">
+        <div><div class="ml">Speed</div><div class="mv">Slow (6mo+)</div></div>
+        <div><div class="ml">Upside</div><div class="mv">Maximum</div></div>
+        <div><div class="ml">Capital</div><div class="mv">High</div></div>
+        <div><div class="ml">Risk</div><div class="mv">Integration</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 32px; padding: 28px 32px; background: linear-gradient(180deg, rgba(201, 169, 97, 0.06), var(--bg-card)); border: 1px solid var(--eminent-gold); border-radius: 4px;">
+    <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--eminent-gold-bright); margin-bottom: 14px;">WHY OPTION B WINS</div>
+    <p style="color: var(--text-secondary); font-size: 14.5px; line-height: 1.7;">
+      Service agreement caps your upside at margin arbitrage. Acquisition burns capital you'd rather deploy into patient acquisition. NewCo equity is the only structure where the valuation multiple — not just operating profit — becomes your real prize. At $50M ARR and 3-4x revenue multiple, a 50% stake is worth $75M+ on top of cash distributions. That's the asymmetric bet.
+    </p>
+  </div>
+</section>
+
+<!-- CRITICAL ISSUES -->
+<section>
+  <div class="section-num">05 / NEGOTIATION TARGETS</div>
+  <h2>The non-obvious leverage points.</h2>
+  <p class="section-lede">These are the hidden angles. Most operators will skip past them. Don't.</p>
+
+  <div class="issues-grid">
+    <div class="issue critical">
+      <div class="i-tag">Critical · Regulatory Firewall</div>
+      <h4>Co-branded vials create channel contamination</h4>
+      <p>If Axis-branded vials appear in both the research channel AND the clinical channel, FDA can argue product identity is unified — collapsing the research safe harbor. Solution: separate SKU lines under different sub-brands, or a clean cutover.</p>
+      <div class="ask"><strong>Negotiate:</strong> Clinical line uses dedicated co-branded packaging with NDC-style markings; research line keeps existing trade dress.</div>
+    </div>
+
+    <div class="issue critical">
+      <div class="i-tag">Critical · Patient Ownership</div>
+      <h4>Whoever owns the patient owns the exit</h4>
+      <p>Patient relationship sits in NewCo, not in either parent. EMR data, contact data, prescription history — all NewCo property. If Eminent owns the patient unilaterally, your equity value evaporates on day one of any dispute.</p>
+      <div class="ask"><strong>Negotiate:</strong> NewCo holds patient data license. Either parent gets read access only. Termination preserves NewCo's data rights.</div>
+    </div>
+
+    <div class="issue">
+      <div class="i-tag">Important · Pharmacy Relationship</div>
+      <h4>The 503A/503B partner is the third leg</h4>
+      <p>Axis cannot dispense prescribed compounds. Who controls the pharmacy relationship controls margin. If it's Eminent's existing pharmacy at favored pricing, Eminent has hidden leverage.</p>
+      <div class="ask"><strong>Negotiate:</strong> NewCo signs the pharmacy contract directly. Or Axis funds API supply at cost+ to the pharmacy, locking in price floor.</div>
+    </div>
+
+    <div class="issue">
+      <div class="i-tag">Important · Exclusivity</div>
+      <h4>Restrictive covenants both directions</h4>
+      <p>Eminent cannot provide clinical services to a competing peptide/GLP-1 brand at scale during the term. Axis cannot route prescription-eligible patients through any other clinical entity. Bilateral non-compete in the category.</p>
+      <div class="ask"><strong>Negotiate:</strong> 3-year category exclusivity with carve-outs for non-peptide longevity (NAD oral, supplements, hormones).</div>
+    </div>
+
+    <div class="issue">
+      <div class="i-tag">Important · Capital &amp; Control</div>
+      <h4>Who funds growth determines voting power</h4>
+      <p>50/50 sounds equal until one side needs to fund a $2M ad scale. If Axis funds disproportionately, they should get preferred shares with capital-call ratchets, not just common.</p>
+      <div class="ask"><strong>Negotiate:</strong> Two share classes. Common 50/50. Preferred matches capital contribution with liquidation preference and ratchet anti-dilution.</div>
+    </div>
+
+    <div class="issue opportunity">
+      <div class="i-tag">Hidden Upside · Stripe Re-rating</div>
+      <h4>Payment processing risk goes to zero</h4>
+      <p>Today: Axis carries chronic Stripe risk on research peptide sales. Post-NewCo: clinical telehealth has well-established Stripe verticals (Healthie, Wheel, Truepill all process). Card decline rate drops, chargebacks drop, processing fees may drop.</p>
+      <div class="ask"><strong>Quantify:</strong> Get current Axis chargeback rate. Model 70% reduction post-clinical wrapper. That alone could be $200K+/yr.</div>
+    </div>
+
+    <div class="issue opportunity">
+      <div class="i-tag">Hidden Upside · Ad Platforms Open</div>
+      <h4>Meta and Google ad doors unlock</h4>
+      <p>Compounded GLP-1 telehealth runs successfully on Meta/Google through LegitScript certification. Research peptides cannot. Adding the clinical wrapper opens 2-3x cheaper acquisition channels than your current paid channels permit.</p>
+      <div class="ask"><strong>Action:</strong> LegitScript certification application starts during legal drafting. ~$3K, 6-8 weeks. Critical path item.</div>
+    </div>
+
+    <div class="issue opportunity">
+      <div class="i-tag">Hidden Upside · Wholesale Channel</div>
+      <h4>B2B clinic distribution opens up</h4>
+      <p>Eminent's brand legitimacy + Axis supply chain = wholesale distribution to independent clinics, med spas, and longevity practices that don't want to build their own pharmacy stack. Could double NewCo TAM in year 2.</p>
+      <div class="ask"><strong>Negotiate:</strong> NewCo gets exclusive rights to B2B/clinical wholesale of all co-branded SKUs nationally.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section>
+  <div class="section-num">06 / EXECUTION</div>
+  <h2>90-day execution map.</h2>
+  <p class="section-lede">Aggressive but executable. Each phase has a clear deliverable and gate.</p>
+
+  <div class="roadmap">
+    <div class="phase">
+      <div class="p-time">DAYS 1—14 · DISCOVERY &amp; LOI</div>
+      <h4>Lock the strategic terms</h4>
+      <ul>
+        <li>Sign mutual NDA · exchange financials, license stack, prescriber roster</li>
+        <li>Confirm 503A/503B pharmacy partner identity, capacity, and pricing</li>
+        <li>Draft 2-page LOI: NewCo structure, 50/50 equity, capital framework, exclusivity</li>
+        <li>Run unit economics with Eminent's actuals replacing my assumptions</li>
+        <li>Securities counsel engaged · healthcare regulatory counsel engaged</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="p-time">DAYS 15—45 · LEGAL &amp; STRUCTURE</div>
+      <h4>Paper the deal · stand up the entity</h4>
+      <ul>
+        <li>NewCo formed in Delaware · operating agreement &amp; equity grants</li>
+        <li>IP license agreements both directions · brand standards documented</li>
+        <li>Master services agreement: Eminent → NewCo clinical services</li>
+        <li>Master supply agreement: Axis → NewCo product &amp; fulfillment</li>
+        <li>LegitScript application submitted in parallel</li>
+        <li>Initial $250K-$500K capital call into NewCo for working capital</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="p-time">DAYS 46—75 · INTEGRATION &amp; SOFT LAUNCH</div>
+      <h4>Build the pipes · run the first patients</h4>
+      <ul>
+        <li>Co-branded landing page live · Eminent telehealth platform integrated</li>
+        <li>Pharmacy onboarded · first co-branded SKU batch produced</li>
+        <li>EMR workflow tested end-to-end with 25-50 friends-and-family patients</li>
+        <li>Marketing creative produced under LegitScript-compliant standards</li>
+        <li>Stripe healthcare account approved · payment processing live</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="p-time">DAYS 76—90 · SCALE GATE</div>
+      <h4>Open the marketing spend</h4>
+      <ul>
+        <li>$50K—$100K initial Meta/Google spend · target CAC under $400</li>
+        <li>Daily ops dashboard live (acquisition · CVR · retention · contribution margin)</li>
+        <li>First monthly NewCo board meeting · go/no-go on $250K scale spend</li>
+        <li>Decision gate: hit metrics → 10x spend in months 4-6 · miss → diagnose &amp; iterate</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TERM SHEET -->
+<section>
+  <div class="section-num">07 / TERM SHEET</div>
+  <h2>Bring this to the table.</h2>
+  <p class="section-lede">Non-negotiable headline terms. Walk-away points if either side waters them down materially.</p>
+
+  <div class="terms-grid">
+    <div class="term">
+      <div class="t-label">Entity</div>
+      <div class="t-value">Delaware C-Corp</div>
+      <div class="t-note">Two share classes · standard VC-style</div>
+    </div>
+    <div class="term">
+      <div class="t-label">Equity Split</div>
+      <div class="t-value">50 / 50 Common</div>
+      <div class="t-note">Preferred matches capital contribution</div>
+    </div>
+    <div class="term">
+      <div class="t-label">Patient &amp; Data Ownership</div>
+      <div class="t-value">NewCo</div>
+      <div class="t-note">Both parents have read license · NewCo holds title</div>
+    </div>
+    <div class="term">
+      <div class="t-label">Brand IP</div>
+      <div class="t-value">Each parent owns its mark</div>
+      <div class="t-note">Co-brand mark sits in NewCo · perpetual license</div>
+    </div>
+    <div class="term">
+      <div class="t-label">Exclusivity</div>
+      <div class="t-value">3 years bilateral</div>
+      <div class="t-note">Category-defined · carve-outs documented</div>
+    </div>
+    <div class="term">
+      <div class="t-label">Governance</div>
+      <div class="t-value">2-2 board · 5th independent</div>
+      <div class="t-note">Reserved matters: capital calls, sale, debt</div>
+    </div>
+    <div class="term">
+      <div class="t-label">Distributions</div>
+      <div class="t-value">Quarterly · pro-rata</div>
+      <div class="t-note">After working capital reserve · tax distributions</div>
+    </div>
+    <div class="term">
+      <div class="t-label">Termination &amp; Patient Continuity</div>
+      <div class="t-value">NewCo continues</div>
+      <div class="t-note">Either parent can exit · patient relationship stays</div>
+    </div>
+    <div class="term">
+      <div class="t-label">ROFR / Tag &amp; Drag</div>
+      <div class="t-value">Standard</div>
+      <div class="t-note">Right of first refusal on transfers · tag/drag at sale</div>
+    </div>
+    <div class="term">
+      <div class="t-label">Indemnification</div>
+      <div class="t-value">Each parent for its scope</div>
+      <div class="t-note">Eminent: clinical · Axis: product · NewCo: brand</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="divider"></div>
+  STRATEGIC DEAL MAP · AXIS × EMINENT · v1.0 · BUILT FOR BRYSON HUNTER
+</footer>
+
+</div>
+
+</body>
+</html>
